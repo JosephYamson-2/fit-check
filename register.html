@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - FITTCHECK</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #0e1621;
+      padding: 1rem;
+    }
+
+    .register-container {
+      width: 100%;
+      max-width: 28rem;
+    }
+
+    .register-box {
+      background: #1b2430;
+      border-radius: 1rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+      padding: 2rem;
+      border: 1px solid rgba(102, 155, 207, 0.2);
+    }
+
+    .register-box h1 {
+      text-align: center;
+      margin-bottom: 0.5rem;
+      color: #8ab9f7;
+    }
+
+    .register-box > p {
+      text-align: center;
+      color: #a0a8b5;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+      font-size: 0.875rem;
+    }
+    
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .logo-container h1 {
+      color: #ffffff;
+      letter-spacing: 0.1em;
+      font-size: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid rgba(102, 155, 207, 0.3);
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      transition: all 0.2s;
+      outline: none;
+      background: #0e1621;
+      color: #fff;
+    }
+
+    input[type="text"]::placeholder,
+    input[type="password"]::placeholder {
+      color: #a0a8b5;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: #669bcf;
+      box-shadow: 0 0 0 3px rgba(102, 155, 207, 0.1);
+    }
+
+    .password-field {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .password-field input {
+      padding-right: 3rem;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #a0a8b5;
+      transition: color 0.2s;
+      font-size: 1.25rem;
+      user-select: none;
+    }
+
+    .toggle-password:hover {
+      color: #8ab9f7;
+    }
+
+    #formError {
+      color: #dc2626;
+      margin-bottom: 0.5rem;
+      min-height: 18px;
+      font-size: 0.875rem;
+      text-align: center;
+    }
+
+    #formError.success {
+      color: #45ffca;
+    }
+
+    .btn-register {
+      width: 100%;
+      padding: 0.75rem;
+      background: #669bcf;
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-weight: 600;
+    }
+
+    .btn-register:hover {
+      background: #8ab9f7;
+    }
+
+    .login-link {
+      margin-top: 1.5rem;
+      text-align: center;
+      color: #a0a8b5;
+    }
+
+    .login-link a {
+      color: #669bcf;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .login-link a:hover {
+      color: #8ab9f7;
+      text-decoration: underline;
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      animation: fadeIn 0.2s;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: #1b2430;
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      max-width: 28rem;
+      width: 90%;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      animation: slideUp 0.3s;
+      border: 2px solid #669bcf;
+    }
+
+    .modal-header h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: #8ab9f7;
+    }
+
+    .modal-body {
+      margin: 1rem 0;
+      color: #a0a8b5;
+      line-height: 1.5;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-modal {
+      padding: 0.5rem 1.5rem;
+      border: none;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: background 0.2s;
+      font-weight: 600;
+    }
+
+    .btn-modal.primary {
+      background: #669bcf;
+      color: white;
+    }
+
+    .btn-modal.primary:hover {
+      background: #8ab9f7;
+    }
+
+    .btn-modal.secondary {
+      background: transparent;
+      color: #a0a8b5;
+      border: 1px solid rgba(102, 155, 207, 0.3);
+    }
+
+    .btn-modal.secondary:hover {
+      background: rgba(102, 155, 207, 0.1);
+      color: #8ab9f7;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="register-container">
+    <div class="register-box">
+    <!-- Logo -->
+      <div class="logo-container">
+        <img src="pictures/577499689_914143981773593_6507500399188280325_n 1 (1).png" alt="">
+      </div>
+      <h1>Create Account</h1>
+      
+
+      <!-- Registration Form -->
+      <form id="registerForm">
+        <div class="form-group">
+          <input
+            type="text"
+            id="fullname"
+            name="fullname"
+            placeholder="Full Name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <input
+            type="text"
+            id="emailOrPhone"
+            name="emailOrPhone"
+            placeholder="Email or Phone Number"
+            required
+          >
+        </div>
+
+        <!-- Password field with eye toggle -->
+        <div class="password-field">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Password"
+            required
+          >
+          <span class="toggle-password" data-target="password">👁️</span>
+        </div>
+
+        <!-- Confirm password field with eye toggle -->
+        <div class="password-field">
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Confirm Password"
+            required
+          >
+          <span class="toggle-password" data-target="confirmPassword">👁️</span>
+        </div>
+
+        <div id="formError"></div>
+
+        <button type="submit" class="btn-register">Sign Up</button>
+      </form>
+      
+      <div class="login-link">
+        Already have an account? <a href="login.html">Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Registration Successful!</h2>
+      </div>
+      <div class="modal-body">
+        Your account has been created successfully. You can now log in with your credentials.
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal secondary" id="stayBtn">Stay Here</button>
+        <button class="btn-modal primary" id="loginBtn">Go to Login</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Password Toggle functionality
+    const toggleButtons = document.querySelectorAll('.toggle-password');
+    const passwordStates = {};
+
+    toggleButtons.forEach(button => {
+      const targetId = button.getAttribute('data-target');
+      passwordStates[targetId] = false;
+
+      button.addEventListener('click', function() {
+        const input = document.getElementById(targetId);
+        passwordStates[targetId] = !passwordStates[targetId];
+        
+        input.type = passwordStates[targetId] ? 'text' : 'password';
+        button.textContent = passwordStates[targetId] ? '🙈' : '👁️';
+      });
+    });
+
+    // Form validation and submission
+    const registerForm = document.getElementById('registerForm');
+    const formError = document.getElementById('formError');
+    const successModal = document.getElementById('successModal');
+
+    registerForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const fullname = document.getElementById('fullname').value.trim();
+      const emailOrPhone = document.getElementById('emailOrPhone').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      
+      // Clear previous error
+      formError.textContent = '';
+      formError.className = '';
+
+      // Validation
+      if (!fullname || !emailOrPhone || !password || !confirmPassword) {
+        formError.textContent = 'Please fill in all fields';
+        return;
+      }
+
+      if (fullname.length < 2) {
+        formError.textContent = 'Please enter a valid full name';
+        return;
+      }
+
+      if (password.length < 6) {
+        formError.textContent = 'Password must be at least 6 characters';
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        formError.textContent = 'Passwords do not match';
+        return;
+      }
+
+      // Check if email/phone already exists
+      const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+      const userExists = registeredUsers.some(user => 
+        user.email.toLowerCase() === emailOrPhone.toLowerCase() || 
+        user.phone === emailOrPhone
+      );
+
+      if (userExists) {
+        formError.textContent = 'This email or phone number is already registered';
+        return;
+      }
+
+      // Save user to localStorage
+      const newUser = {
+        fullname: fullname,
+        email: emailOrPhone.includes('@') ? emailOrPhone : '',
+        phone: !emailOrPhone.includes('@') ? emailOrPhone : '',
+        password: password,
+        registeredDate: new Date().toISOString()
+      };
+
+      registeredUsers.push(newUser);
+      localStorage.setItem('registeredUsers', JSON.stringify(registeredUsers));
+
+      // Show success modal
+      successModal.classList.add('active');
+      
+      // Clear form
+      registerForm.reset();
+    });
+
+    // Modal actions
+    const loginBtn = document.getElementById('loginBtn');
+    const stayBtn = document.getElementById('stayBtn');
+
+    loginBtn.addEventListener('click', function() {
+      window.location.href = 'login.html';
+    });
+
+    stayBtn.addEventListener('click', function() {
+      successModal.classList.remove('active');
+    });
+
+    // Close modal when clicking outside
+    successModal.addEventListener('click', function(e) {
+      if (e.target === successModal) {
+        successModal.classList.remove('active');
+      }
+    });
+
+    // Check if already logged in
+    window.addEventListener('DOMContentLoaded', function() {
+      const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+      if (isLoggedIn) {
+        window.location.href = 'index.html';
+      }
+    });
+  </script>
+</body>
+</html>
